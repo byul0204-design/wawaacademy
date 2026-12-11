@@ -34,7 +34,7 @@ eleventyComputed:
     <ul class="branch-cards">
       {% for b in r.branches %}
       <li><a href="{{ b.url }}">
-        <img src="{{ b.data.cover | coverOr(loop.index0) }}" alt="" width="600" height="400" loading="lazy">
+        <img src="{{ b.data.cover | coverOr(loop.index0) }}" alt="{{ b.data.coverAlt or (b.data.branchName + ' 대표 사진') }}" width="600" height="400" loading="lazy">
         <div>
           <strong>{{ b.data.branchName }}</strong>
           <p>{{ b.data.address }}</p>

@@ -39,7 +39,7 @@ ogType: article
       {% if description %}<p class="sum">{{ description }}</p>{% endif %}
       <time datetime="{{ page.date | dateISO }}">{{ page.date | dateKR }}{% if updated %}, {{ updated | dateKR }} 고침{% endif %}</time>
     </header>
-    {% if cover %}<img class="post-cover" src="{{ cover }}" alt="{{ coverAlt or '' }}">{% endif %}
+    {% if cover %}<img class="post-cover" src="{{ cover }}" alt="{{ coverAlt or title }}">{% endif %}
     <div class="prose">{{ content | bannerize | safe }}</div>
 
     <aside class="post-cta">

@@ -232,7 +232,7 @@ permalink: /index.html
       {% for p in collections.info | batch(3) | first %}
       <li>
         <a href="{{ p.url }}">
-          <img src="{{ p.data.cover | coverOr(loop.index0) }}" alt="" width="600" height="400" loading="lazy">
+          <img src="{{ p.data.cover | coverOr(loop.index0) }}" alt="{{ p.data.coverAlt or p.data.title }}" width="600" height="400" loading="lazy">
           <span class="k-cat">{{ p.data.categoryLabel }}</span>
           <strong>{{ p.data.title }}</strong>
           <time datetime="{{ p.date | dateISO }}">{{ p.date | dateKR }}</time>

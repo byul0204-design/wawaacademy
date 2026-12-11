@@ -1,7 +1,7 @@
 {% if list.length %}
   {% set lead = list[0] %}
   <a class="feature" href="{{ lead.url }}">
-    <img src="{{ lead.data.cover | coverOr(0) }}" alt="" width="600" height="400">
+    <img src="{{ lead.data.cover | coverOr(0) }}" alt="{{ lead.data.coverAlt or lead.data.title }}" width="600" height="400">
     <div>
       <span class="k-cat">{{ lead.data.categoryLabel }}</span>
       <strong>{{ lead.data.title }}</strong>
@@ -13,7 +13,7 @@
   <ul class="thumbrows">
     {% for p in list %}{% if not loop.first %}
     <li><a href="{{ p.url }}">
-      <img src="{{ p.data.cover | coverOr(loop.index0) }}" alt="" width="240" height="160" loading="lazy">
+      <img src="{{ p.data.cover | coverOr(loop.index0) }}" alt="{{ p.data.coverAlt or p.data.title }}" width="240" height="160" loading="lazy">
       <div>
         <span class="k-cat">{{ p.data.categoryLabel }}</span>
         <strong>{{ p.data.title }}</strong>
